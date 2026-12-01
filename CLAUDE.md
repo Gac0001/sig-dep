@@ -127,7 +127,7 @@ de l’interface et l’accessibilité) ; **`/publier-version x.y.z`** enchaîne
 - Après chaque modification d’un fichier de l’interface par l’assistant, le hook `.claude/hooks/lint-apres-modif.sh`
   lance eslint sur ce fichier et signale aussitôt les erreurs (les avertissements sont tolérés).
 
-- Branche de travail commune : la branche de travail en cours. Avant de commencer :
+- Branche de travail commune : `sigdep/travail`. Avant de commencer :
   `npm run mise-a-jour` (s’arrête si des modifications locales ne sont pas enregistrées).
 - Après le travail : `git commit` puis `git push`. Si le push est refusé, `git pull` (fusion,
   **jamais de rebase ni de force-push**), résoudre les conflits, relancer les tests, puis pousser.
