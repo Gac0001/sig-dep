@@ -1,5 +1,5 @@
 #!/bin/bash
-# Vérifications du SIG-DEP adaptées aux fichiers modifiés (CLAUDE.md, « Vérifier avant de publier »).
+# Vérifications du SIG-DEP adaptées aux fichiers modifiés (consignes du projet, « Vérifier avant de publier »).
 #
 #   sig-dep/outils/verifier.sh            contrôles rapides sur les fichiers modifiés
 #   sig-dep/outils/verifier.sh --tout     contrôles rapides sur tout le projet

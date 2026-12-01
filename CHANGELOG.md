@@ -233,7 +233,7 @@ Nouveau thème appliqué à toutes les pages, d’après les maquettes de réfé
 - **Service unique** : l’API peut servir l’interface construite (`FRONTEND_DIR`) sur un seul port — plus besoin de Nginx ni d’IIS sur un réseau local ; HTTPS direct par certificat interne (`TLS_CERT_FILE`, `TLS_KEY_FILE`, redirection `HTTP_REDIRECT_PORT`) ; `TRUST_PROXY` pour ne pas croire l’en-tête X-Forwarded-For sans proxy ; politique de sécurité du navigateur adaptée (aperçus et photos, pas de passage forcé en HTTPS sur le réseau local).
 - **Paquet d’installation** : `npm run paquet` produit `sig-dep-x.y.z.zip` et son empreinte SHA-256 : API et dépendances de production valables sous Windows et Linux (le serveur n’a pas besoin d’Internet), interface construite, fichiers de déploiement, guide ; jamais de `.env`, de pièces jointes ni de sauvegardes.
 - **Installateur et mises à jour** (`installer-serveur.js`) : configuration du serveur créée avec des secrets générés sur place (clé des sauvegardes affichée une fois, à conserver sous scellé), versions installées côte à côte avec un lien vers la version en service, sauvegarde avant migration, migrations annulées si l’une échoue (base et version en service inchangées), `--revenir` vers la version précédente (migrations défaites), conservation des trois dernières versions ; déclaration du service systemd (Linux) ou WinSW (Windows) avec `--service`. Essayé de bout en bout sous Linux : première installation, mise à jour, mise à jour en échec, retour arrière.
-- **Guide `docs/MISE-EN-SERVICE.md`** : prérequis, base PostgreSQL, installation pas à pas, contrôle de préparation, déroulé du jour de l’ouverture avec liste à cocher et à signer (Admin, Directeur), HTTPS et e-mails à activer plus tard, mises à jour, incidents. README (section 11) et CLAUDE.md mis à jour.
+- **Guide `docs/MISE-EN-SERVICE.md`** : prérequis, base PostgreSQL, installation pas à pas, contrôle de préparation, déroulé du jour de l’ouverture avec liste à cocher et à signer (Admin, Directeur), HTTPS et e-mails à activer plus tard, mises à jour, incidents. README (section 11) et consignes du projet mis à jour.
 - **Intégration continue** : analyse statique de l’interface et parcours de non-régression sur la version construite servie par l’API, à chaque envoi ; parcours d’accessibilité complet chaque nuit et sur demande ; rapport joint en cas d’échec.
 - Tests : 7 nouveaux côté API (contrôle de préparation, service unique) ; un test des données sectorielles rendu indépendant de l’ordre d’exécution des fichiers.
 
@@ -355,7 +355,7 @@ Nouveau thème appliqué à toutes les pages, d’après les maquettes de réfé
 ### Refonte de l’interface — étape 0 : filet de sécurité (aucun changement visible)
 - Analyse statique de l’interface (`npm run lint`, ESLint 9 avec règles React, hooks et accessibilité) : aucune erreur ; 13 avertissements relevés, à corriger à l’étape 1.
 - Tests de non-régression Playwright (`npm run test:e2e`) : pour 11 rôles, sur ordinateur et téléphone, chaque entrée du menu doit s’afficher sans erreur JavaScript, sans erreur d’API et avec un titre ; ouverture d’une fiche depuis chaque liste ; captures de référence et relevé des débordements horizontaux (seul relevé : Données sectorielles sur téléphone, 6 px).
-- Style graphique retenu pour la refonte : « Bleu État », conforme à la charte du Gouvernement (titres en Cooper Hewitt) — consigné dans `CLAUDE.md`.
+- Style graphique retenu pour la refonte : « Bleu État », conforme à la charte du Gouvernement (titres en Cooper Hewitt) — consigné dans les consignes du projet.
 
 ## 1.20.0
 
@@ -373,7 +373,7 @@ Nouveau thème appliqué à toutes les pages, d’après les maquettes de réfé
 - **Scénario de démonstration complet** (`npm run demo:reset`), joué au travers de l’API et donc de toutes les règles métier, dates recalculées au jour du chargement : réunion de coordination tenue avec compte rendu et décisions (instruction, exécution), réunions convoquées, agenda du Directeur, demandes du Secrétaire Général, programmes et services, PTBA validé avec suivi d’exécution et PTBA soumis, cadre de performance, crédits, PAP, RAP validé, CDMT, banque des projets, risques, annuaire de 12 acteurs, questionnaire, trois campagnes (dont une ouverte avec réponses à contrôler et un brouillon en erreur), indicateurs, bulletin diffusé et baromètre à viser.
 - **Guides** : `docs/GUIDE-DEMONSTRATION.md` (préparation et scénario de présentation de 45 minutes) et `docs/FORMATION.md` (plan de formation par rôle avec exercices).
 - **Mise à jour d’une copie locale** (`npm run mise-a-jour`, Windows/Linux/macOS) : vérification des modifications locales, récupération en avance rapide uniquement, dépendances, nouvelles variables de `.env.example`, migrations ; options `--demo` et `--tests`.
-- **`CLAUDE.md`** : consignes communes aux sessions Claude Code du poste local et du cloud (structure, commandes, règles de confidentialité, cadre organique, migrations, circuits, vérifications, usage de Git) ; `.gitattributes` pour des fins de ligne identiques sous Windows.
+- **Consignes du projet** : consignes communes aux sessions de développement du poste local et du cloud (structure, commandes, règles de confidentialité, cadre organique, migrations, circuits, vérifications, usage de Git) ; `.gitattributes` pour des fins de ligne identiques sous Windows.
 
 ## 1.18.0
 

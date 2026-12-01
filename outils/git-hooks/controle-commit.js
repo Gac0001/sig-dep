@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Contrôle avant commit (CLAUDE.md, règle 1 : le dépôt est public).
+ * Contrôle avant commit (consignes du projet, règle 1 : le dépôt est public).
  * Refuse le commit si :
  *  - une ligne ajoutée contient un terme sensible (vrais noms, en-têtes de fichiers réels…) ;
  *  - un nouveau fichier binaire est ajouté (image, Excel, Word, PDF, vidéo, archive).
@@ -55,7 +55,7 @@ if (process.env.SIGDEP_AUTORISER_BINAIRE !== '1') {
 }
 
 if (erreurs.length) {
-  console.error(`Commit refusé (CLAUDE.md, règle 1 — données personnelles et fichiers réels) :\n${erreurs.join('\n')}\n`
+  console.error(`Commit refusé (consignes du projet, règle 1 — données personnelles et fichiers réels) :\n${erreurs.join('\n')}\n`
     + 'Retirez ces éléments (git restore --staged <fichier>, ou corrigez le texte), puis recommencez.\n'
     + 'Binaire voulu et vérifié : SIGDEP_AUTORISER_BINAIRE=1 git commit …');
   process.exit(1);

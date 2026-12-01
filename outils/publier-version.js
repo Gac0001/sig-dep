@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Préparation d’une version du SIG-DEP (CLAUDE.md, « Vérifier avant de publier », point 4).
+ * Préparation d’une version du SIG-DEP (consignes du projet, « Vérifier avant de publier », point 4).
  *
  *   node sig-dep/outils/publier-version.js 1.48.0
  *
